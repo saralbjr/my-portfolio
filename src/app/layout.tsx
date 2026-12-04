@@ -36,7 +36,8 @@ export const metadata: Metadata = {
   description:
     "Professional portfolio of Saral Bajracharya — SEO & Digital Marketing Learner. Helping brands grow search traffic, improve keyword rankings, and scale conversions.",
   icons: {
-    icon: "/favicon.png",
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
   keywords: [
     "Saral Bajracharya",
