@@ -1,95 +1,91 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { TrendingUp, Share2, Feather, Cpu, MessageSquare, Award } from "lucide-react";
+import { useId, useState } from "react";
+import Section from "@/components/Section";
 import { skillCategories } from "@/data/skills";
 
-const categoryIcons: Record<string, React.ReactNode> = {
-  "Digital Marketing": <TrendingUp size={20} />,
-  "Social Media": <Share2 size={20} />,
-  "Content Creation": <Feather size={20} />,
-  "Technical Skills": <Cpu size={20} />,
-  "Communication": <MessageSquare size={20} />,
-  "Soft Skills": <Award size={20} />,
-};
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-} as const;
-
+/**
+ * Expertise as a numbered index. Each row is a disclosure button; the panel
+ * eases open with grid-template-rows (no height measuring), contents rise in.
+ */
 export default function Skills() {
+  const [open, setOpen] = useState<number | null>(0);
+  const base = useId();
+
   return (
-    <section id="skills" className="relative bg-background-secondary/20">
-      <div className="section-inner">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="mb-4">
-            Professional <span className="gradient-text">Skills</span>
-          </h2>
-          <p className="text-foreground-muted max-w-xl mx-auto">
-            A comprehensive mapping of my verified qualifications, creative abilities, and digital capabilities.
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto rounded-full mt-4" />
-        </motion.div>
-
-        {/* Skills Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {skillCategories.map((category) => (
-            <motion.div
-              key={category.category}
-              variants={cardVariants}
-              className="glass-card p-6 hover:border-accent/30 hover:bg-white/[0.01] transition-all duration-300 group flex flex-col justify-between"
+    <Section
+      id="skills"
+      index="02"
+      label="Skills"
+      title={["Where my practice", <>is <span className="serif">focused.</span></>]}
+      intro="The capabilities I've built across marketing, content, tools and working with people."
+    >
+      <ul className="border-b border-line">
+        {skillCategories.map((cat, i) => {
+          const isOpen = open === i;
+          const btnId = `${base}-b${i}`;
+          const panelId = `${base}-p${i}`;
+          return (
+            <li
+              key={cat.category}
+              data-open={isOpen}
+              className="reveal border-t border-line"
+              style={{ ["--i" as string]: i % 4 }}
             >
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent group-hover:scale-110 transition-transform duration-300">
-                    {categoryIcons[category.category] || <Award size={20} />}
-                  </div>
-                  <h3 className="text-base font-bold group-hover:text-accent transition-colors">
-                    {category.category}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 text-xs font-semibold rounded-full bg-white/5 text-foreground-muted border border-card-border hover:border-accent/30 hover:text-foreground transition-all duration-200"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+              <h3>
+                <button
+                  id={btnId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  data-cursor={isOpen ? "Close" : "Open"}
+                  className="group flex w-full items-baseline gap-5 py-6 text-left md:gap-8 md:py-7"
+                >
+                  <span className="t-label w-8 shrink-0 tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={`t-index flex-1 transition-[color,transform] duration-500 ease-[var(--ease-expo)] group-hover:translate-x-2 ${
+                      isOpen ? "text-ink" : "text-ink-muted group-hover:text-ink"
+                    }`}
+                  >
+                    {cat.category}
+                  </span>
+                  <span className="t-label hidden tabular-nums sm:inline">
+                    {String(cat.skills.length).padStart(2, "0")} skills
+                  </span>
+                  <span
+                    aria-hidden
+                    className="relative size-4 shrink-0 self-center text-ink-muted transition-transform duration-500 ease-[var(--ease-expo)] group-hover:text-ink"
+                    style={{ transform: isOpen ? "rotate(135deg)" : "none" }}
+                  >
+                    <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
+                    <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={btnId}
+                className="acc-panel"
+                inert={!isOpen}
+              >
+                <div>
+                  <ul className="flex flex-wrap gap-2 pb-8 pl-[3.25rem] md:pl-16">
+                    {cat.skills.map((skill) => (
+                      <li key={skill} className="tag">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
   );
 }

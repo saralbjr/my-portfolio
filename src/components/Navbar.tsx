@@ -1,326 +1,223 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Arrow from "@/components/kinetic/Arrow";
+import Scramble from "@/components/kinetic/Scramble";
+import TextRoll from "@/components/kinetic/TextRoll";
+import { ThemeMenu, ThemeSegmented } from "@/components/ThemeSwitcher";
 
-type NavLink =
-  | { label: string; href: string }
-  | { label: string; children: Array<{ label: string; href: string }> };
+type NavItem = { label: string; href: string; section?: string };
 
-const navLinks: NavLink[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  {
-    label: "Resume",
-    children: [
-      { label: "Skills", href: "#skills" },
-      { label: "Education", href: "#education" },
-      { label: "Certifications", href: "#certifications" },
-    ],
-  },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
+const NAV: NavItem[] = [
+  { label: "About", href: "/#about", section: "about" },
+  { label: "Skills", href: "/#skills", section: "skills" },
+  { label: "Projects", href: "/#projects", section: "projects" },
+  { label: "Certifications", href: "/#certifications", section: "certifications" },
+  { label: "Writing", href: "/blog", section: "blog" },
 ];
 
-export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const router = useRouter();
+const OBSERVED = ["home", "about", "skills", "projects", "certifications", "blog", "contact"];
+
+const SECTION_LABELS: Record<string, string> = {
+  home: "00 / Index",
+  about: "01 / About",
+  skills: "02 / Skills",
+  projects: "03 / Projects",
+  certifications: "04 / Certifications",
+  blog: "05 / Writing",
+  contact: "06 / Contact",
+};
+
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    if (!enabled) return;
+    const visible = new Map<string, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
+        // Pick the first section (in document order) that is currently in the band
+        const current = OBSERVED.find((id) => (visible.get(id) ?? 0) > 0) ?? null;
+        setActive(current);
+      },
+      { rootMargin: "-35% 0px -60% 0px", threshold: [0, 0.01] },
+    );
+    OBSERVED.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [enabled]);
 
-      // Determine active section
-      const scrollPosition = window.scrollY + window.innerHeight / 3;
+  return enabled ? active : null;
+}
 
-      let current = activeSection;
+export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const activeSection = useActiveSection(isHome);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-      const checkActive = (href: string) => {
-        const el = href.startsWith("#")
-          ? (document.querySelector(href) as HTMLElement | null)
-          : null;
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          return scrollPosition >= top && scrollPosition < top + height;
-        }
-        return false;
-      };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-      for (const link of navLinks) {
-        if ("children" in link && link.children) {
-          for (const child of link.children) {
-            if (checkActive(child.href)) {
-              current = child.href.substring(1);
-            }
-          }
-        } else if ("href" in link && link.href) {
-          if (checkActive(link.href)) {
-            current = link.href.substring(1);
-          }
-        }
-      }
+  // Close the mobile menu whenever the route changes (adjusting state during render)
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setMenuOpen(false);
+  }
 
-      // Specific check for reaching bottom of page to select the last item
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 80) {
-        current = "contact";
-      }
-
-      if (current !== activeSection) {
-        setActiveSection(current);
-      }
+  // Escape closes the menu; page scroll is locked while it's open
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
     };
+  }, [menuOpen]);
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Initial check
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [activeSection]);
-
-  const handleClick = (e: React.MouseEvent, href: string) => {
-    e.preventDefault();
-    setIsMobileOpen(false);
-    setActiveDropdown(null);
-
-    if (href.startsWith("#")) {
-      const el = document.querySelector(href);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      } else {
-        router.push("/" + href);
-      }
-    } else {
-      router.push(href);
-    }
-  };
+  // Hash links track the section in view on the homepage; route links track the URL
+  const isRoute = (item: NavItem) => !item.href.startsWith("/#");
+  const isActive = (item: NavItem) =>
+    (isHome && !!item.section && activeSection === item.section) ||
+    (isRoute(item) && pathname.startsWith(item.href));
 
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed z-50 left-0 right-0 transition-all duration-300 px-4 md:px-8 ${
-        isScrolled ? "top-3 md:top-4" : "top-0"
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        menuOpen
+          ? // no backdrop-filter here: it would become the containing block of the fixed menu
+            "border-b border-line bg-canvas"
+          : scrolled
+            ? "border-b border-line bg-canvas/85 backdrop-blur-md supports-[backdrop-filter]:bg-canvas/75"
+            : "border-b border-transparent bg-canvas"
       }`}
     >
-      <div
-        className={`mx-auto h-16 flex items-center justify-between transition-all duration-300 max-w-[var(--max-width)] ${
-          isScrolled
-            ? "glass-card px-6 rounded-full shadow-lg shadow-black/25 border border-card-border/85"
-            : "px-6 border-b border-transparent"
-        }`}
-      >
-        {/* Logo - Left */}
-        <div className="flex-1 flex justify-start">
-          <a
-            href="#home"
-            className="text-lg font-extrabold tracking-tight hover:opacity-80 transition-opacity flex items-center"
-            onClick={(e) => handleClick(e, "#home")}
-          >
-            <span className="gradient-text">saralbjr</span>
-          </a>
-        </div>
+      <nav aria-label="Primary" className="container-x flex h-[var(--nav-height)] items-center gap-6">
+        {/* Wordmark */}
+        <Link
+          href="/"
+          className="group mr-auto flex items-baseline gap-2 rounded-sm"
+          aria-label="Saral Bajracharya — home"
+        >
+          <span className="text-[0.9375rem] font-medium tracking-[-0.015em] text-ink">
+            Saral Bajracharya
+          </span>
+          <Scramble
+            className="t-label hidden w-[20ch] sm:inline"
+            text={(isHome && activeSection && SECTION_LABELS[activeSection]) || "SEO & Marketing"}
+          />
+        </Link>
 
-        {/* Desktop Links - Perfectly Centered & Spacious */}
-        <ul className="hidden md:flex items-center justify-center gap-1.5 lg:gap-3 bg-white/[0.04] dark:bg-white/[0.02] border border-card-border/40 py-1.5 px-3 rounded-full shadow-inner">
-          {navLinks.map((link) => {
-            if ("children" in link && link.children) {
-              const isChildActive = link.children.some(
-                (child) => activeSection === child.href.substring(1)
-              );
-
-              return (
-                <li
-                  key={link.label}
-                  className="relative"
-                  onMouseEnter={() => setActiveDropdown(link.label)}
-                  onMouseLeave={() => setActiveDropdown(null)}
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {NAV.map((item) => {
+            const active = isActive(item);
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? (isHome ? "location" : "page") : undefined}
+                  className={`relative block rounded-md px-3 py-2 text-sm transition-colors duration-150 ${
+                    active ? "text-ink" : "text-ink-muted hover:text-ink"
+                  }`}
                 >
-                  <button
-                    className={`px-3 py-1.5 text-xs lg:text-sm font-semibold rounded-full transition-all duration-200 flex items-center gap-1 cursor-pointer outline-none ${
-                      isChildActive
-                        ? "text-accent bg-accent/5 font-bold"
-                        : "text-foreground-muted hover:text-foreground hover:bg-white/5"
+                  <TextRoll text={item.label} />
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-3 -bottom-px h-px origin-left bg-ink transition-transform duration-300 ease-[var(--ease-out)] ${
+                      active ? "scale-x-100" : "scale-x-0"
                     }`}
-                  >
-                    {link.label}
-                    <ChevronDown
-                      size={13}
-                      className={`transition-transform duration-200 ${
-                        activeDropdown === link.label ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <AnimatePresence>
-                    {activeDropdown === link.label && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 15, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 glass-card p-2 rounded-2xl shadow-xl shadow-black/40 border border-card-border/80 z-50"
-                      >
-                        <ul className="flex flex-col gap-1">
-                          {link.children.map((child) => {
-                            const isChildSectionActive =
-                              activeSection === child.href.substring(1);
-                            return (
-                              <li key={child.href}>
-                                <a
-                                  href={child.href}
-                                  onClick={(e) => handleClick(e, child.href)}
-                                  className={`block px-4 py-2 text-xs font-semibold rounded-xl transition-all duration-150 ${
-                                    isChildSectionActive
-                                      ? "text-accent bg-accent/10 font-bold"
-                                      : "text-foreground-muted hover:text-foreground hover:bg-white/5"
-                                  }`}
-                                >
-                                  {child.label}
-                                </a>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            }
-
-            if ("href" in link && link.href) {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <li key={link.href} className="relative">
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleClick(e, link.href)}
-                    className={`px-3 py-1.5 text-xs lg:text-sm font-semibold rounded-full transition-all duration-200 block ${
-                      isActive
-                        ? "text-accent bg-accent/5 font-bold"
-                        : "text-foreground-muted hover:text-foreground hover:bg-white/5"
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            }
-
-            return null;
+                  />
+                </Link>
+              </li>
+            );
           })}
         </ul>
 
-        {/* Actions - Right */}
-        <div className="flex-1 flex items-center justify-end gap-3">
-          <div className="hidden md:block">
-            <ThemeToggle />
+        <div className="flex items-center gap-1.5">
+          <div className="hidden lg:block">
+            <ThemeMenu />
           </div>
-          {/* Mobile Toggle */}
+          <Link href="/#contact" className="btn btn-primary btn-sm btn-sweep hidden sm:inline-flex">
+            <TextRoll text="Get in touch" />
+          </Link>
+
+          {/* Mobile toggle */}
           <button
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="md:hidden p-2.5 rounded-full text-foreground-muted hover:text-foreground hover:bg-white/5 transition-colors border border-card-border/30 bg-white/[0.02]"
-            aria-label="Toggle menu"
+            type="button"
+            className="icon-btn lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((v) => !v)}
           >
-            {isMobileOpen ? <X size={20} /> : <Menu size={20} />}
+            <span className="relative block h-3 w-[18px]" aria-hidden>
+              <span
+                className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                  menuOpen ? "top-[5px] rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                  menuOpen ? "top-[5px] -rotate-45" : "top-[10px]"
+                }`}
+              />
+            </span>
           </button>
         </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="fixed inset-x-0 bottom-0 top-[var(--nav-height)] z-40 overflow-y-auto bg-canvas lg:hidden"
+      >
+        <div className="container-x flex min-h-full flex-col pb-10 pt-4">
+          <ul className="flex flex-col">
+            {[{ label: "Home", href: "/" }, ...NAV, { label: "Contact", href: "/#contact" }].map(
+              (item, i) => (
+                <li
+                  key={item.href}
+                  className="enter border-b border-line"
+                  style={{ ["--i" as string]: i }}
+                >
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between py-4 text-[clamp(1.75rem,6vw,2.5rem)] font-medium tracking-[-0.022em] text-ink"
+                  >
+                    <span className="flex items-baseline gap-4">
+                      <span aria-hidden className="t-label w-6 tabular-nums">{String(i).padStart(2, "0")}</span>
+                      {item.label}
+                    </span>
+                    <Arrow dir="ne" size="20px" className="text-ink-subtle" />
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
+
+          <div className="mt-auto flex items-center justify-between pt-10">
+            <span className="t-label">Appearance</span>
+            <ThemeSegmented />
+          </div>
+        </div>
       </div>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-background-secondary/95 backdrop-blur-xl border border-card-border overflow-hidden rounded-3xl mt-2 mx-auto max-w-[var(--max-width)] shadow-xl shadow-black/30"
-          >
-            <ul className="flex flex-col p-4 gap-1">
-              {navLinks.map((link, i) => {
-                if ("children" in link && link.children) {
-                  const isChildActive = link.children.some(
-                    (child) => activeSection === child.href.substring(1)
-                  );
-
-                  return (
-                    <div key={link.label} className="flex flex-col gap-1">
-                      <div className="px-4 py-2 text-xs font-bold uppercase tracking-widest text-foreground-muted/50 mt-2">
-                        {link.label}
-                      </div>
-                      <div className="pl-3 border-l-2 border-card-border/60 flex flex-col gap-1 ml-4 my-1">
-                        {link.children.map((child) => {
-                          const isChildSectionActive =
-                            activeSection === child.href.substring(1);
-                          return (
-                            <motion.li
-                              key={child.href}
-                              initial={{ opacity: 0, x: -10 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: i * 0.05 }}
-                            >
-                              <a
-                                href={child.href}
-                                onClick={(e) => handleClick(e, child.href)}
-                                className={`block px-4 py-2.5 text-sm font-semibold rounded-xl transition-all ${
-                                  isChildSectionActive
-                                    ? "text-accent bg-accent/10 border border-accent/20 font-bold"
-                                    : "text-foreground-muted hover:text-foreground hover:bg-white/5"
-                                }`}
-                              >
-                                {child.label}
-                              </a>
-                            </motion.li>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                }
-
-                if ("href" in link && link.href) {
-                  const isActive = activeSection === link.href.substring(1);
-                  return (
-                    <motion.li
-                      key={link.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.05 }}
-                    >
-                      <a
-                        href={link.href}
-                        onClick={(e) => handleClick(e, link.href)}
-                        className={`block px-4 py-3 text-sm font-semibold rounded-xl transition-all ${
-                          isActive
-                            ? "text-accent bg-accent/10 border border-accent/25 font-bold"
-                            : "text-foreground-muted hover:text-foreground hover:bg-white/5"
-                        }`}
-                      >
-                        {link.label}
-                      </a>
-                    </motion.li>
-                  );
-                }
-
-                return null;
-              })}
-              <li className="pt-3 border-t border-card-border mt-3 flex justify-center">
-                <ThemeToggle />
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 }
-

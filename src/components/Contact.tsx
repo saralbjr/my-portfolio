@@ -1,8 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { motion } from "framer-motion";
-import { Send, Mail, Linkedin, CheckCircle, AlertCircle } from "lucide-react";
+import { Check, AlertCircle } from "lucide-react";
+import Section from "@/components/Section";
+import Arrow from "@/components/kinetic/Arrow";
+import CopyEmail from "@/components/kinetic/CopyEmail";
+import Magnetic from "@/components/kinetic/Magnetic";
+import TextRoll from "@/components/kinetic/TextRoll";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 
 const initialState: ContactFormState = {
@@ -10,50 +14,106 @@ const initialState: ContactFormState = {
   message: "",
 };
 
+const CHANNELS = [
+  { label: "Email", value: "saralbjr@gmail.com", href: "mailto:saralbjr@gmail.com" },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/saralbjr",
+    href: "https://linkedin.com/in/saralbjr",
+    external: true,
+  },
+];
+
+function FieldError({ id, errors }: { id: string; errors?: string[] }) {
+  if (!errors?.length) return null;
+  return (
+    <p id={id} className="field-error">
+      {errors[0]}
+    </p>
+  );
+}
+
 export default function Contact() {
   const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
+  const errors = state.errors ?? {};
 
   return (
-    <section id="contact" className="relative">
-      <div className="section-inner">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+    <Section
+      id="contact"
+      index="06"
+      label="Contact"
+      title={["Let's", <span key="c" className="serif">connect.</span>]}
+      intro="I'm eager to learn, contribute, and collaborate. Whether you want to discuss a project, digital trends, SEO foundations, or content planning — drop me a line."
+    >
+      {/* Closing: the whole line is one mailto link; letters react, the disc is magnetic */}
+      <div className="reveal mb-16 md:mb-24">
+        <a
+          href="mailto:saralbjr@gmail.com"
+          data-cursor="Write"
+          className="circle-host flex flex-wrap items-center justify-between gap-x-8 gap-y-6"
         >
-          <h2 className="mb-4">
-            Get In <span className="gradient-text">Touch</span>
-          </h2>
-          <p className="text-foreground-muted max-w-xl mx-auto">
-            Have a question about my projects, want to discuss digital trends, or looking to collaborate? Drop me a line!
-          </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto rounded-full mt-4" />
-        </motion.div>
+          <span className="t-mega kinetic block" aria-hidden>
+            {Array.from("Let's talk").map((ch, i) => (
+              <span key={i} className="ch">
+                {ch === " " ? " " : ch}
+              </span>
+            ))}
+            <span className="ch serif text-accent">.</span>
+          </span>
+          <span className="sr-only">Email me at saralbjr@gmail.com</span>
+          <Magnetic strength={0.35}>
+            <span className="circle-btn" style={{ ["--size" as string]: "clamp(76px, 9vw, 128px)" }}>
+              <Arrow dir="ne" size="clamp(22px, 2.4vw, 34px)" stroke={1.25} />
+            </span>
+          </Magnetic>
+        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <CopyEmail email="saralbjr@gmail.com" />
+          <span className="t-label">or use the form below</span>
+        </div>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
-          {/* Contact Form */}
-          <motion.form
-            action={formAction}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="glass-card p-6 md:p-8 space-y-5"
-          >
-            {/* Honeypot — hidden from humans, catches bots */}
-            <div className="absolute opacity-0 pointer-events-none" aria-hidden="true">
-              <label htmlFor="honeypot">Do not fill this</label>
-              <input id="honeypot" name="honeypot" type="text" tabIndex={-1} autoComplete="off" />
-            </div>
+      <div className="grid gap-x-8 gap-y-14 lg:grid-cols-9">
+        {/* Direct channels */}
+        <div className="reveal lg:col-span-3">
+          <p className="t-label">Reach me directly</p>
+          <ul className="mt-4 border-b border-line">
+            {CHANNELS.map((c) => (
+              <li key={c.label} className="border-t border-line">
+                <a
+                  href={c.href}
+                  {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex items-center justify-between gap-4 py-4"
+                >
+                  <span>
+                    <span className="t-label block">{c.label}</span>
+                    <span className="mt-1 block text-[0.9375rem] text-ink transition-colors group-hover:text-accent">
+                      {c.value}
+                    </span>
+                  </span>
+                  <Arrow dir="ne" size="17px" className="text-ink-subtle group-hover:text-accent" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
+        {/* Form */}
+        <form
+          action={formAction}
+          className="reveal relative lg:col-span-6"
+          style={{ ["--i" as string]: 1 }}
+          aria-describedby="contact-status"
+        >
+          {/* Honeypot — hidden from humans, catches bots */}
+          <div className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
+            <label htmlFor="honeypot">Do not fill this</label>
+            <input id="honeypot" name="honeypot" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-foreground-muted mb-2"
-              >
+              <label htmlFor="name" className="field-label">
                 Name
               </label>
               <input
@@ -61,19 +121,17 @@ export default function Contact() {
                 name="name"
                 type="text"
                 required
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-card-border text-foreground placeholder:text-foreground-muted/40 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
+                autoComplete="name"
+                className="input"
                 placeholder="Your name"
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={errors.name ? "name-error" : undefined}
               />
-              {state.errors?.name && (
-                <p className="text-red-400 text-xs mt-1">{state.errors.name[0]}</p>
-              )}
+              <FieldError id="name-error" errors={errors.name} />
             </div>
 
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-foreground-muted mb-2"
-              >
+              <label htmlFor="email" className="field-label">
                 Email
               </label>
               <input
@@ -81,122 +139,72 @@ export default function Contact() {
                 name="email"
                 type="email"
                 required
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-card-border text-foreground placeholder:text-foreground-muted/40 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all"
-                placeholder="your@email.com"
+                autoComplete="email"
+                inputMode="email"
+                className="input"
+                placeholder="you@example.com"
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? "email-error" : undefined}
               />
-              {state.errors?.email && (
-                <p className="text-red-400 text-xs mt-1">{state.errors.email[0]}</p>
-              )}
+              <FieldError id="email-error" errors={errors.email} />
             </div>
 
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-medium text-foreground-muted mb-2"
-              >
+            <div className="sm:col-span-2">
+              <label htmlFor="message" className="field-label">
                 Message
               </label>
               <textarea
                 id="message"
                 name="message"
                 required
-                rows={5}
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-card-border text-foreground placeholder:text-foreground-muted/40 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all resize-none"
-                placeholder="Write your message here..."
+                rows={6}
+                className="input min-h-36"
+                placeholder="What would you like to talk about?"
+                aria-invalid={errors.message ? true : undefined}
+                aria-describedby={errors.message ? "message-error" : "message-hint"}
               />
-              {state.errors?.message && (
-                <p className="text-red-400 text-xs mt-1">{state.errors.message[0]}</p>
+              {errors.message ? (
+                <FieldError id="message-error" errors={errors.message} />
+              ) : (
+                <p id="message-hint" className="field-hint">
+                  At least 10 characters.
+                </p>
               )}
             </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={isPending}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-accent hover:bg-accent-hover text-white font-semibold rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/40 transition-all duration-300 hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
-            >
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+            <button type="submit" disabled={isPending} className="btn btn-primary btn-sweep min-w-40">
               {isPending ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  Sending...
+                  <span className="spinner" aria-hidden />
+                  Sending…
                 </>
               ) : (
                 <>
-                  <Send size={16} />
-                  Send Message
+                  <TextRoll text="Send message" />
+                  <Arrow dir="e" size="15px" />
                 </>
               )}
             </button>
 
-            {/* Status Messages */}
-            {state.message && state.success && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 text-green-400 text-sm"
-              >
-                <CheckCircle size={16} />
-                {state.message}
-              </motion.div>
-            )}
-            {state.message && !state.success && state.message !== "" && !state.errors && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex items-center gap-2 text-red-400 text-sm"
-              >
-                <AlertCircle size={16} />
-                {state.message}
-              </motion.div>
-            )}
-          </motion.form>
-
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col justify-center gap-6"
-          >
-            <div>
-              <h3 className="text-xl font-bold mb-2">Let&apos;s Connect</h3>
-              <p className="text-foreground-muted text-sm leading-relaxed">
-                I am eager to learn, contribute, and collaborate in digital environments. Whether you want to discuss visual storytelling layouts, SEO baseline configurations, or post scheduling practices, feel free to reach out.
-              </p>
+            <div id="contact-status" role="status" aria-live="polite" className="min-h-6">
+              {state.message && state.success && (
+                <p className="enter flex items-center gap-2 text-sm text-ok">
+                  <Check size={16} strokeWidth={2} aria-hidden />
+                  {state.message}
+                </p>
+              )}
+              {state.message && !state.success && (
+                <p className="enter flex items-center gap-2 text-sm text-danger">
+                  <AlertCircle size={16} strokeWidth={1.75} aria-hidden />
+                  {state.message}
+                </p>
+              )}
             </div>
-
-            <div className="space-y-4">
-              <a
-                href="mailto:saralbjr@gmail.com"
-                className="flex items-center gap-4 p-4 glass-card hover:border-accent/30 transition-all duration-300 group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
-                  <Mail size={20} />
-                </div>
-                <div>
-                  <div className="text-sm font-medium">Email</div>
-                  <div className="text-foreground-muted text-sm">saralbjr@gmail.com</div>
-                </div>
-              </a>
-
-              <a
-                href="https://linkedin.com/in/saralbjr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 glass-card hover:border-accent/30 transition-all duration-300 group"
-              >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent/20 transition-colors">
-                  <Linkedin size={20} />
-                </div>
-                <div>
-                  <div className="text-sm font-medium">LinkedIn</div>
-                  <div className="text-foreground-muted text-sm">linkedin.com/in/saralbjr</div>
-                </div>
-              </a>
-            </div>
-          </motion.div>
-        </div>
+          </div>
+        </form>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,0 +1,472 @@
+/* =========================================================================
+   Kinetic layer — typography, arrows, reveals, ambient detail.
+   Effects animate transform / opacity / clip-path only, and every one has a
+   resting state under prefers-reduced-motion (bottom of file).
+   Tokens (--ease-expo, --dur-*, --stagger-*) live in globals.css.
+   ========================================================================= */
+
+/* ---- Editorial serif accent: one or two words per section, never more ---- */
+.serif {
+  font-family: var(--font-instrument-serif), "Iowan Old Style", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.t-mega {
+  font-size: clamp(3rem, 0.4rem + 11.2vw, 12.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.058em;
+  font-weight: 500;
+}
+.t-statement {
+  font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+}
+.t-index {
+  font-size: clamp(1.625rem, 1.05rem + 2.2vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  font-weight: 500;
+}
+
+/* Outlined type (filled on hover where used) */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-subtle);
+  transition:
+    color var(--dur-hover) var(--ease-expo),
+    -webkit-text-stroke-color var(--dur-hover) var(--ease-expo);
+}
+
+/* ---- Masked line reveal (signature: hero + section titles) ---- */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders/italic overhang so the mask never clips them */
+  padding: 0 0.06em 0.12em;
+  margin: 0 -0.06em -0.12em;
+}
+.line-mask > .line {
+  display: block;
+}
+.hero-in .line-mask > .line {
+  animation: line-up var(--dur-hero) var(--ease-expo) both;
+  animation-delay: calc(var(--delay, 0ms) + var(--l, 0) * var(--stagger-line));
+}
+.js .reveal-lines .line-mask > .line {
+  transform: translateY(110%);
+  transition: transform var(--dur-reveal) var(--ease-expo);
+  transition-delay: calc(var(--l, 0) * var(--stagger-line));
+}
+.js .reveal-lines.is-visible .line-mask > .line {
+  transform: none;
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%) rotate(1.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Supporting copy in the hero sequence: softer than the headline */
+.hero-in .fade-in {
+  animation: rise 1000ms var(--ease-expo) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* ---- Clip reveal (images, panels) ---- */
+.js .reveal-clip {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--dur-image) var(--ease-in-out);
+}
+.js .reveal-clip > * {
+  transform: scale(1.18);
+  transition: transform calc(var(--dur-image) + 400ms) var(--ease-expo);
+}
+.js .reveal-clip.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.js .reveal-clip.is-visible > * {
+  transform: none;
+}
+.hero-in .clip-in {
+  animation: clip-up var(--dur-image) var(--ease-in-out) both;
+  animation-delay: var(--delay, 0ms);
+}
+.hero-in .clip-in > * {
+  animation: settle calc(var(--dur-image) + 600ms) var(--ease-expo) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes clip-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---- A rule that draws itself across the grid ---- */
+.js .reveal-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1300ms var(--ease-in-out);
+}
+.js .reveal-rule.is-visible {
+  transform: none;
+}
+
+/* ---- Text roll: letters exit up, a duplicate row rises in ---- */
+.roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+.roll-row {
+  display: inline-flex;
+  white-space: pre;
+}
+.roll-row + .roll-row {
+  position: absolute;
+  inset: 0;
+}
+.roll-ch {
+  display: inline-block;
+  transition: transform 420ms var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * 12ms);
+}
+.roll-row + .roll-row .roll-ch {
+  transform: translateY(108%);
+}
+:is(a, button, .roll-host):is(:hover, :focus-visible) .roll-row:first-child .roll-ch {
+  transform: translateY(-108%);
+}
+:is(a, button, .roll-host):is(:hover, :focus-visible) .roll-row + .roll-row .roll-ch {
+  transform: none;
+}
+
+/* ---- Signature double arrow: one copy leaves, its twin slides in ---- */
+.arrow {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: var(--arrow-size, 1em);
+  height: var(--arrow-size, 1em);
+}
+.arrow > svg {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--dur-arrow) var(--ease-expo);
+}
+.arrow[data-dir="ne"] > svg + svg {
+  transform: translate(-120%, 120%);
+}
+.arrow[data-dir="e"] > svg + svg {
+  transform: translateX(-120%);
+}
+.arrow[data-dir="w"] > svg + svg {
+  transform: translateX(120%);
+}
+.arrow[data-dir="n"] > svg + svg {
+  transform: translateY(120%);
+}
+.arrow[data-dir="s"] > svg + svg {
+  transform: translateY(-120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow[data-dir="ne"] > svg:first-child {
+  transform: translate(120%, -120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow[data-dir="e"] > svg:first-child {
+  transform: translateX(120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow[data-dir="w"] > svg:first-child {
+  transform: translateX(-120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow[data-dir="n"] > svg:first-child {
+  transform: translateY(-120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow[data-dir="s"] > svg:first-child {
+  transform: translateY(120%);
+}
+:is(a, button, .arrow-host):is(:hover, :focus-visible) .arrow > svg + svg {
+  transform: none;
+  transition-delay: 70ms;
+}
+
+/* ---- Circular arrow button with an ink sweep ---- */
+.circle-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size, 88px);
+  height: var(--size, 88px);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  overflow: hidden;
+  transition:
+    color var(--dur-hover) var(--ease-in-out),
+    border-color var(--dur-hover) var(--ease-in-out);
+}
+.circle-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform 560ms var(--ease-in-out);
+}
+.circle-btn:is(:hover, :focus-visible),
+.circle-host:is(:hover, :focus-visible) .circle-btn {
+  color: var(--canvas);
+  border-color: var(--ink);
+}
+.circle-btn:is(:hover, :focus-visible)::before,
+.circle-host:is(:hover, :focus-visible) .circle-btn::before {
+  transform: none;
+}
+
+/* Rectangular buttons share the sweep language */
+.btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform 480ms var(--ease-in-out);
+}
+.btn-sweep:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+.btn-sweep.btn-primary:is(:hover, :focus-visible) {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+.btn-sweep.btn-secondary:is(:hover, :focus-visible) {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ---- Direction-aware underline: draws in from the left, exits right ---- */
+.uline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  transition: background-size 520ms var(--ease-expo);
+}
+.uline:is(:hover, :focus-visible),
+:is(a, button, .group):is(:hover, :focus-visible) .uline {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+/* ---- Scroll-lit statement: words brighten as the reader scrolls ---- */
+.js .lit .w {
+  opacity: clamp(0.16, calc(var(--p) * var(--n) - var(--i) + 1), 1);
+  transition: opacity 180ms linear;
+}
+
+/* ---- Kinetic letters (contact headline) ---- */
+.kinetic .ch {
+  display: inline-block;
+  transition:
+    transform 600ms var(--ease-expo),
+    color 320ms var(--ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .kinetic .ch:hover {
+    transform: translateY(-0.1em) rotate(-4deg);
+    color: var(--accent);
+  }
+  .kinetic .ch:has(+ .ch:hover),
+  .kinetic .ch:hover + .ch {
+    transform: translateY(-0.045em);
+  }
+}
+
+/* ---- Marquee ---- */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-dur, 60s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---- Accordion (expertise + case studies) ---- */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 650ms var(--ease-expo);
+}
+.acc-panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+[data-open="true"] > .acc-panel {
+  grid-template-rows: 1fr;
+}
+.acc-panel > div > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 380ms var(--ease-expo),
+    transform 650ms var(--ease-expo);
+}
+[data-open="true"] > .acc-panel > div > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+/* ---- Scroll cue: a line that fills and drains ---- */
+.scroll-cue {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--line);
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: cue 2.6s var(--ease-in-out) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* ---- Context cursor label (fine pointers only; the native cursor stays) ---- */
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  pointer-events: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 200ms var(--ease-expo),
+    scale 360ms var(--ease-expo);
+}
+.cursor-label.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---- Film grain: one static tile, no blend modes, no animation ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Circular theme reveal (View Transitions API, JS drives the clip) ---- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---- Reduced motion: everything at rest, nothing loops ---- */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-lines .line-mask > .line,
+  .js .reveal-clip,
+  .js .reveal-clip > *,
+  .js .reveal-rule,
+  .hero-in .line-mask > .line,
+  .hero-in .clip-in,
+  .hero-in .clip-in > * {
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .marquee-track,
+  .scroll-cue::after {
+    animation: none !important;
+  }
+  .js .lit .w {
+    opacity: 1;
+  }
+}
+
+/* ---- Proximity letters (hero name): stroke thickens, letter lifts ---- */
+.proximity .px-ch {
+  display: inline-block;
+  --k: 0;
+  -webkit-text-stroke: calc(var(--k) * 0.028em) currentColor;
+  transform: translateY(calc(var(--k) * -0.05em));
+  transition:
+    -webkit-text-stroke-width 260ms var(--ease-expo),
+    transform 420ms var(--ease-expo);
+}

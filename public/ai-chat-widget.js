@@ -1,166 +1,172 @@
 (function() {
   // ==========================================
-  // INJECT STYLES (Streaming Optimized)
+  // STYLES — driven by the site's design tokens, so both themes just work
   // ==========================================
   const styles = `
     .ai-chat-widget {
-      position: fixed; bottom: 30px; right: 30px;
-      z-index: 999998; font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
+      position: fixed; bottom: 20px; right: 20px;
+      z-index: 35; font-family: var(--font-geist), system-ui, sans-serif;
       display: flex; flex-direction: column; align-items: flex-end; pointer-events: none;
+      color: var(--ink);
     }
-    
-    .ai-chat-button-area { pointer-events: all; }
-    .ai-chat-window.ai-chat-visible { pointer-events: all; }
+    @media (min-width: 768px) { .ai-chat-widget { bottom: 28px; right: 28px; } }
 
-    /* The Button Area */
-    .ai-chat-button-area {
-      position: relative;
-      display: flex; justify-content: flex-end;
-    }
+    .ai-chat-button-area { pointer-events: all; position: relative; display: flex; justify-content: flex-end; }
 
-    /* Welcome Bubble Badge */
     .ai-chat-badge {
-      background: var(--accent); color: #ffffff;
-      padding: 12px 20px; border-radius: 16px; border-bottom-right-radius: 4px;
-      font-size: 0.9rem; font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), 0 0 15px var(--accent-glow);
-      opacity: 0; transform: translateY(10px) scale(0.9);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      white-space: nowrap; pointer-events: none;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      position: absolute;
-      bottom: 80px;
-      right: 0;
+      position: absolute; bottom: 60px; right: 0;
+      background: var(--raised); color: var(--ink);
+      border: 1px solid var(--line); box-shadow: var(--shadow-md);
+      padding: 9px 13px; border-radius: 10px;
+      font-size: 0.8125rem; white-space: nowrap; pointer-events: none;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
     }
-    
-    .ai-chat-badge::after {
-      content: ''; position: absolute; bottom: -8px; right: 24px;
-      width: 16px; height: 16px; background: var(--accent);
-      transform: rotate(45deg); clip-path: polygon(100% 100%, 0% 100%, 100% 0%);
-    }
+    .ai-chat-badge.visible { opacity: 1; transform: none; }
 
-    .ai-chat-badge.visible {
-      opacity: 1; transform: translateY(0) scale(1);
-      animation: badge-float 3.5s ease-in-out infinite;
-    }
-    
-    @keyframes badge-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    /* THE ICON BUTTON */
     .ai-chat-toggle-btn {
-      width: 64px; height: 64px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-      color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 0 25px var(--accent-glow), 0 10px 30px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-      outline: none; padding: 0; position: relative;
+      width: 48px; height: 48px; border-radius: 999px;
+      background: var(--ink); color: var(--canvas);
+      border: none; box-shadow: var(--shadow-md);
+      display: grid; place-items: center; padding: 0; cursor: pointer;
+      transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out);
     }
-    
-    .ai-chat-toggle-btn::before {
-      content: ''; position: absolute; top: -4px; left: -4px; right: -4px; bottom: -4px;
-      border-radius: 50%; border: 2px solid var(--accent);
-      opacity: 0.5; animation: icon-ring-pulse 2.5s infinite;
-    }
+    .ai-chat-toggle-btn:hover { transform: translateY(-1px); }
+    .ai-chat-toggle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-    @keyframes icon-ring-pulse {
-      0% { transform: scale(1); opacity: 0.5; }
-      100% { transform: scale(1.4); opacity: 0; }
-    }
-
-    .ai-chat-toggle-btn:hover {
-      transform: scale(1.1) translateY(-3px);
-      box-shadow: 0 0 45px var(--accent-glow), 0 15px 40px rgba(0,0,0,0.4);
-    }
-    
-    /* WINDOW STYLES */
     .ai-chat-window {
-      background: var(--card-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--card-border); border-radius: 28px;
-      width: 400px; max-width: calc(100vw - 40px); height: 600px; max-height: calc(100vh - 140px);
-      margin-bottom: 20px; display: flex; flex-direction: column; overflow: hidden;
-      opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none;
-      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: bottom right;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+      background: var(--raised); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 14px;
+      width: 380px; max-width: calc(100vw - 40px);
+      height: 560px; max-height: calc(100dvh - 120px);
+      margin-bottom: 12px; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; transform: translateY(8px) scale(0.98); transform-origin: bottom right;
+      pointer-events: none; visibility: hidden;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), visibility 0s linear 220ms;
     }
-    .ai-chat-window.ai-chat-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
+    .ai-chat-window.ai-chat-visible {
+      opacity: 1; transform: none; pointer-events: all; visibility: visible;
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
 
-    .ai-chat-header { padding: 24px 28px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.03); }
-    .ai-chat-messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; scroll-behavior: smooth; }
-    .ai-chat-messages::-webkit-scrollbar { width: 4px; }
-    .ai-chat-messages::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 10px; }
+    .ai-chat-header {
+      padding: 14px 16px 14px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ai-chat-title { margin: 0; font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; }
+    .ai-chat-sub { font-family: var(--font-geist-mono), monospace; font-size: 0.6875rem; color: var(--ink-subtle); margin-top: 2px; }
+    .ai-chat-close {
+      width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent;
+      color: var(--ink-muted); display: grid; place-items: center; cursor: pointer;
+    }
+    .ai-chat-close:hover { background: var(--surface); color: var(--ink); }
+
+    .ai-chat-messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 
     .ai-chat-msg {
-      max-width: 85%; padding: 15px 20px; border-radius: 20px; font-size: 0.95rem; line-height: 1.65;
-      animation: msg-in 0.4s ease-out forwards; opacity: 0;
+      max-width: 85%; padding: 10px 13px; border-radius: 12px;
+      font-size: 0.875rem; line-height: 1.6; overflow-wrap: anywhere;
+      animation: ai-msg-in 220ms var(--ease-out) both;
     }
-    @keyframes msg-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .ai-chat-msg p { margin: 0; }
+    .ai-chat-msg p + p { margin-top: 0.6em; }
+    @keyframes ai-msg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-    .ai-chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
-    .ai-chat-msg.bot { align-self: flex-start; background: var(--background-secondary); color: var(--foreground); border: 1px solid var(--card-border); border-bottom-left-radius: 4px; }
+    .ai-chat-msg.user { align-self: flex-end; background: var(--ink); color: var(--canvas); border-bottom-right-radius: 4px; }
+    .ai-chat-msg.bot { align-self: flex-start; background: var(--surface); color: var(--ink); border-bottom-left-radius: 4px; }
 
-    .ai-chat-chips-container { padding: 0 28px 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .ai-chat-chip { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--card-border); color: var(--foreground); padding: 10px 18px; border-radius: 24px; font-size: 0.85rem; transition: all 0.3s ease; }
-    .ai-chat-chip:hover { border-color: var(--accent); background: var(--accent-glow); transform: translateY(-2px); }
+    .ai-chat-chips-container { padding: 0 18px 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ai-chat-chip {
+      background: transparent; border: 1px solid var(--line-strong); color: var(--ink-muted);
+      padding: 6px 11px; border-radius: 8px; font-size: 0.8125rem; cursor: pointer;
+      font-family: inherit;
+      transition: border-color 150ms, color 150ms;
+    }
+    .ai-chat-chip:hover { border-color: var(--ink-subtle); color: var(--ink); }
 
-    .ai-chat-input-area { padding: 24px 28px; border-top: 1px solid var(--card-border); display: flex; gap: 14px; background: rgba(0, 0, 0, 0.04); }
-    .ai-chat-input { flex: 1; background: var(--background-secondary); border: 1px solid var(--card-border); color: var(--foreground); padding: 14px 20px; border-radius: 16px; outline: none; font-family: inherit; font-size: 0.95rem; }
-    .ai-chat-send { background: var(--accent); color: #fff; border: none; border-radius: 16px; width: 52px; min-width: 52px; display: flex; align-items: center; justify-content: center; }
-    
-    .ai-typing-indicator { display: none; align-self: flex-start; background: var(--background-secondary); padding: 14px 20px; border-radius: 20px; gap: 6px; margin-bottom: 10px; }
+    .ai-chat-input-area { padding: 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
+    .ai-chat-input {
+      flex: 1; min-width: 0; background: var(--canvas); border: 1px solid var(--line-strong); color: var(--ink);
+      padding: 10px 12px; border-radius: 10px; outline: none; font-family: inherit; font-size: 0.9375rem;
+    }
+    .ai-chat-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .ai-chat-send {
+      background: var(--ink); color: var(--canvas); border: none; border-radius: 10px;
+      width: 42px; min-width: 42px; display: grid; place-items: center; cursor: pointer;
+    }
+    .ai-chat-send:focus-visible, .ai-chat-chip:focus-visible, .ai-chat-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .ai-typing-indicator { display: none; align-self: flex-start; background: var(--surface); padding: 12px 14px; border-radius: 12px; gap: 4px; }
     .ai-typing-indicator.active { display: flex; }
-    .ai-typing-dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; animation: ai-typing 1.4s infinite ease-in-out both; }
-    @keyframes ai-typing { 0%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
-    
+    .ai-typing-dot { width: 5px; height: 5px; background: var(--ink-subtle); border-radius: 50%; animation: ai-typing 1.2s infinite ease-in-out both; }
+    .ai-typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .ai-typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes ai-typing { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+
     .ai-hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ai-chat-widget * { animation: none !important; transition: none !important; }
+    }
   `;
 
+  const chatIconSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+  const closeIconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
   const widgetHtml = `
-    <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-window" id="ai-chat-window" role="dialog" aria-label="Chat with Saral's assistant" aria-hidden="true">
       <div class="ai-chat-header">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); display: flex; align-items: center; justify-content: center; color: #fff;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div><h3 style="margin:0; font-size: 1.1rem;">Saral's Assistant</h3><div style="font-size: 0.75rem; color: var(--accent);">Online & Ready</div></div>
+        <div>
+          <h2 class="ai-chat-title">Saral's assistant</h2>
+          <div class="ai-chat-sub">Answers questions about Saral's work</div>
         </div>
+        <button type="button" class="ai-chat-close" id="ai-chat-close" aria-label="Close chat">${closeIconSvg}</button>
       </div>
-      <div class="ai-chat-messages" id="ai-chat-messages">
-        <div class="ai-chat-msg bot">Hi! Ask me anything about Saral!</div>
+      <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite">
+        <div class="ai-chat-msg bot"><p>Hi! Ask me anything about Saral.</p></div>
       </div>
-      <div class="ai-typing-indicator" id="ai-typing-indicator"><div class="ai-typing-dot"></div><div class="ai-typing-dot"></div><div class="ai-typing-dot"></div></div>
+      <div class="ai-typing-indicator" id="ai-typing-indicator" aria-hidden="true"><div class="ai-typing-dot"></div><div class="ai-typing-dot"></div><div class="ai-typing-dot"></div></div>
       <div class="ai-chat-chips-container" id="ai-chat-chips">
-        <button class="ai-chat-chip cursor-interactive" data-q="What are your core skills?">🎯 Core Skills</button>
-        <button class="ai-chat-chip cursor-interactive" data-q="Tell me about your projects.">💻 Top Projects</button>
-        <button class="ai-chat-chip cursor-interactive" data-q="Where have you worked?">💼 Experience</button>
+        <button type="button" class="ai-chat-chip" data-q="What are your core skills?">Core skills</button>
+        <button type="button" class="ai-chat-chip" data-q="Tell me about your projects.">Projects</button>
+        <button type="button" class="ai-chat-chip" data-q="Where have you worked?">Experience</button>
       </div>
       <form class="ai-chat-input-area" id="ai-chat-form">
-        <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Ask about Saral..." autocomplete="off">
-        <button type="submit" class="ai-chat-send cursor-interactive" id="ai-chat-send">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <label for="ai-chat-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Your question</label>
+        <input type="text" class="ai-chat-input" id="ai-chat-input" placeholder="Ask about Saral…" autocomplete="off">
+        <button type="submit" class="ai-chat-send" id="ai-chat-send" aria-label="Send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </form>
     </div>
-    
+
     <div class="ai-chat-button-area">
-      <div class="ai-chat-badge" id="ai-chat-badge">Ask me anything about Saral 👋</div>
-      <button class="ai-chat-toggle-btn cursor-interactive" id="ai-chat-toggle">
-        <svg class="ai-chat-toggle-icon chat-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-        <svg class="ai-chat-toggle-icon close-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none;"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      <div class="ai-chat-badge" id="ai-chat-badge" aria-hidden="true">Questions? Ask my assistant</div>
+      <button type="button" class="ai-chat-toggle-btn" id="ai-chat-toggle" aria-label="Open chat" aria-expanded="false" aria-controls="ai-chat-window">
+        <span class="chat-icon" style="display:grid">${chatIconSvg}</span>
+        <span class="close-icon" style="display:none">${closeIconSvg}</span>
       </button>
     </div>
   `;
 
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function init() {
     if (!document.body) { setTimeout(init, 100); return; }
-    const styleTag = document.createElement('style'); styleTag.innerHTML = styles; document.head.appendChild(styleTag);
+    const styleTag = document.createElement('style'); styleTag.textContent = styles; document.head.appendChild(styleTag);
     const wrapper = document.createElement('div'); wrapper.className = 'ai-chat-widget'; wrapper.innerHTML = widgetHtml; document.body.appendChild(wrapper);
 
     const win = document.getElementById('ai-chat-window');
     const toggle = document.getElementById('ai-chat-toggle');
+    const closeBtn = document.getElementById('ai-chat-close');
     const badge = document.getElementById('ai-chat-badge');
     const chatIcon = toggle.querySelector('.chat-icon');
     const closeIcon = toggle.querySelector('.close-icon');
@@ -169,32 +175,35 @@
     const msgArea = document.getElementById('ai-chat-messages');
     const chips = document.getElementById('ai-chat-chips');
     const typing = document.getElementById('ai-typing-indicator');
-    
+
     let isOpen = false; let isTyping = false; const history = [];
 
-    // Badge visibility logic (show then auto-hide)
-    setTimeout(() => { 
+    // Badge: show once after a short delay, then hide
+    setTimeout(() => {
       if (!isOpen) {
         badge.classList.add('visible');
-        // Hide after another 10 seconds
-        setTimeout(() => {
-          badge.classList.remove('visible');
-        }, 10000);
+        setTimeout(() => badge.classList.remove('visible'), 8000);
       }
-    }, 3000);
+    }, 4000);
 
-    toggle.addEventListener('click', () => {
-      isOpen = !isOpen;
+    function setOpen(next) {
+      isOpen = next;
       win.classList.toggle('ai-chat-visible', isOpen);
+      win.setAttribute('aria-hidden', String(!isOpen));
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close chat' : 'Open chat');
+      chatIcon.style.display = isOpen ? 'none' : 'grid';
+      closeIcon.style.display = isOpen ? 'grid' : 'none';
       if (isOpen) {
         badge.classList.remove('visible');
-        chatIcon.style.display = 'none';
-        closeIcon.style.display = 'block';
         setTimeout(() => input.focus(), 100);
-      } else {
-        chatIcon.style.display = 'block';
-        closeIcon.style.display = 'none';
       }
+    }
+
+    toggle.addEventListener('click', () => setOpen(!isOpen));
+    closeBtn.addEventListener('click', () => { setOpen(false); toggle.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) { setOpen(false); toggle.focus(); }
     });
 
     form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value.trim(); if (t) sendMessage(t); });
@@ -207,20 +216,20 @@
       input.value = '';
       history.push({ role: "user", parts: [{ text }] });
       setTyping(true);
-      
+
       let botContent = "";
       let currentBotMsgEl = null;
       let buffer = ""; // Buffer to handle partial SSE chunks
-      
+
       try {
-        const res = await fetch('/api/chat', { 
-          method: 'POST', 
-          headers: { 'Content-Type': 'application/json' }, 
-          body: JSON.stringify({ history }) 
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ history })
         });
 
         if (!res.ok) throw new Error('API Error');
-        
+
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         setTyping(false);
@@ -229,12 +238,12 @@
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
-          
+
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split('\n');
           // Keep the last partial line in the buffer
-          buffer = lines.pop(); 
-          
+          buffer = lines.pop();
+
           for (const line of lines) {
             if (line.startsWith('data: ')) {
               const dataStr = line.slice(6).trim();
@@ -253,25 +262,25 @@
             }
           }
         }
-        
+
         history.push({ role: "model", parts: [{ text: botContent }] });
-      } catch (err) { 
-        setTyping(false); 
-        if (currentBotMsgEl) currentBotMsgEl.innerHTML = "Sorry, I encountered an error. Please try again."; 
+      } catch (err) {
+        setTyping(false);
+        if (currentBotMsgEl) currentBotMsgEl.innerHTML = "<p>Sorry, I encountered an error. Please try again.</p>";
         else appendMsg("Error occurred.", "bot");
       }
     }
 
     function createBotMsgEl() {
-      const m = document.createElement('div'); m.className = `ai-chat-msg bot`;
-      m.innerHTML = '<span style="opacity:0.3">thinking...</span>';
+      const m = document.createElement('div'); m.className = 'ai-chat-msg bot';
+      m.innerHTML = '<p style="opacity:0.5">Thinking…</p>';
       msgArea.appendChild(m); msgArea.scrollTop = msgArea.scrollHeight;
       return m;
     }
 
     function appendMsg(t, s) {
-      const m = document.createElement('div'); m.className = `ai-chat-msg ${s}`;
-      m.innerHTML = s === 'bot' ? parseMd(t) : t;
+      const m = document.createElement('div'); m.className = 'ai-chat-msg ' + s;
+      if (s === 'bot') m.innerHTML = parseMd(t); else m.textContent = t;
       msgArea.appendChild(m); msgArea.scrollTop = msgArea.scrollHeight;
     }
 
@@ -280,14 +289,14 @@
       if (t) { msgArea.appendChild(typing); msgArea.scrollTop = msgArea.scrollHeight; }
     }
 
-    function parseMd(t) { 
-        if (!t) return "";
-        // Clean markdown for streaming: Replace ** with bold, handles newlines
-        let html = t
-          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\n\n/g, '</p><p>')
-          .replace(/\n/g, '<br>');
-        return '<p>' + html + (html.endsWith('</p>') ? '' : '</p>'); 
+    function parseMd(t) {
+      if (!t) return "";
+      // Escape first, then apply the small markdown subset we support
+      const html = escapeHtml(t)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/\n/g, '<br>');
+      return '<p>' + html + '</p>';
     }
   }
 

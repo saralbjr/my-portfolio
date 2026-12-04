@@ -1,94 +1,77 @@
-"use client";
+import Section from "@/components/Section";
+import ScrollLit from "@/components/kinetic/ScrollLit";
 
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { Download, MapPin, BookOpen } from "lucide-react";
+const LEARNINGS = [
+  "Practical communication, teamwork, and structured problem-solving through academic projects.",
+  "Fundamental understanding of digital tools, web platforms, and online communication workflows.",
+  "Data structure analysis, database systems, and baseline software interface principles.",
+];
 
 export default function About() {
   return (
-    <section id="about" className="relative">
-      <div className="section-inner">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="mb-4">
-            About <span className="gradient-text">Me</span>
-          </h2>
-          <p className="text-foreground-muted max-w-xl mx-auto">
-            A creative BCA graduate passionate about digital marketing, SEO, and visual storytelling.
+    <Section
+      id="about"
+      index="01"
+      label="About"
+      title={[
+        "Curious about how people search —",
+        <>
+          and what makes them <span className="serif">stay.</span>
+        </>,
+      ]}
+    >
+      {/* Philosophy: lights up word by word as it scrolls through the viewport */}
+      <ScrollLit
+        className="t-statement max-w-[26ch] text-ink"
+        text="Good marketing is mostly listening: to what people type, what they skip, and what makes them come back."
+      />
+
+      <div className="mt-16 grid gap-x-8 gap-y-6 md:mt-20 lg:grid-cols-9">
+        <p className="t-label reveal lg:col-span-3">How I work</p>
+        <div className="t-body reveal space-y-5 lg:col-span-6" style={{ ["--i" as string]: 1 }}>
+          <p className="text-ink">
+            I&apos;m a creative, motivated digital marketer with a real passion for the channels
+            brands use to talk to people online.
           </p>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent to-purple-500 mx-auto rounded-full mt-4" />
-        </motion.div>
-
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center max-w-5xl mx-auto">
-          {/* Profile Image Column */}
-          <motion.div
-            className="flex-shrink-0 text-center lg:text-left"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* Profile Image Wrapper */}
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto group">
-              {/* Animated ambient glow behind profile */}
-              <div className="absolute inset-0 bg-gradient-to-br from-accent to-purple-500 rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
-
-              <div className="relative w-full h-full rounded-3xl overflow-hidden border border-accent/20 group-hover:border-accent/50 transition-colors bg-background-secondary shadow-2xl z-10">
-                <Image
-                  src="/images/profile.jpg"
-                  alt="Saral Bajracharya Profile Picture"
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  sizes="(max-width: 768px) 192px, 224px"
-                  priority
-                  quality={90}
-                />
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Biography Column */}
-          <motion.div
-            className="flex-1 text-center lg:text-left space-y-6"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-          >
-            <h3 className="text-2xl font-bold">
-              Hi, I&apos;m <span className="text-accent">Saral Bajracharya</span>
-            </h3>
-
-            <p className="text-foreground-muted leading-relaxed text-base">
-              I am a creative and motivated{" "}
-              <strong className="text-foreground font-semibold">Bachelor of Computer Application (BCA)</strong>{" "}
-              graduate with a strong passion for digital marketing and online communication channels. I love exploring search engine optimization (SEO), developing content, planning social media feeds, and building cohesive online brands.
-            </p>
-
-            <p className="text-foreground-muted leading-relaxed text-sm">
-              My background mixes technical foundational understandings from computer studies with digital promotion tactics. I am eager to apply positive customer interactions, caption writing, and post-scheduling skills to expand organic audiences and learn continuously in fast-paced workspaces.
-            </p>
-
-            <div className="pt-4 flex justify-center lg:justify-start">
-              <a
-                href="/Saral-Bajracharya-CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-bold rounded-xl shadow-lg shadow-accent/15 hover:shadow-accent/30 transition-all duration-300 hover:scale-[1.02] text-sm"
-              >
-                <Download size={16} />
-                View CV
-              </a>
-            </div>
-          </motion.div>
+          <p>
+            I love exploring search engine optimization, developing content, planning social media
+            feeds, and building cohesive online brands. Being comfortable with the technical side —
+            websites, analytics, and tools — lets me take ideas from plan to published.
+          </p>
+          <p>
+            I&apos;m eager to apply positive customer interactions, caption writing, and
+            post-scheduling skills to grow organic audiences — and to keep learning in fast-paced
+            workplaces.
+          </p>
         </div>
       </div>
-    </section>
+
+      {/* Education — kept under its own anchor for existing links */}
+      <div id="education" className="relative mt-16 scroll-mt-28 pt-8 md:mt-20">
+        <span aria-hidden className="reveal-rule absolute inset-x-0 top-0 h-px bg-line" />
+        <div className="reveal flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <p className="t-label">Education</p>
+          <p className="t-label">2021 – 2025</p>
+        </div>
+
+        <h3 className="t-h3 reveal mt-5">Bachelor of Computer Application (BCA)</h3>
+        <p className="t-small reveal mt-1">Bhaktapur Multiple Campus · Bhaktapur, Nepal</p>
+
+        <p className="t-body reveal mt-6 max-w-[62ch]">
+          A structured academic foundation in computing theory, relational databases, web
+          methodologies, and collaborative projects — the technical grounding behind my approach to
+          digital marketing and web assets.
+        </p>
+
+        <ul className="reveal mt-6 max-w-[62ch] space-y-3">
+          {LEARNINGS.map((item) => (
+            <li key={item} className="t-small flex gap-3">
+              <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-subtle" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }
