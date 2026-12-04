@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/kinetic/Arrow";
 import Lines from "@/components/kinetic/Lines";
@@ -12,13 +11,11 @@ const FACTS = [
   { term: "Languages", value: "English, Nepali" },
 ];
 
-const PORTRAIT_SIZES = "(min-width: 1200px) 300px, (min-width: 768px) 26vw, 56px";
-
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
 /**
  * Choreographed entrance (CSS only, runs once on load via `.hero-in`):
- * meta → name, line by line → portrait unmasks → statement → lead → actions → facts.
+ * meta → name, line by line → statement → lead → actions → facts.
  */
 export default function Hero() {
   return (
@@ -26,17 +23,7 @@ export default function Hero() {
       <div className="container-x pt-10 md:pt-14">
         {/* Meta row */}
         <div className="fade-in flex items-center justify-between gap-4" style={d(0)}>
-          <div className="flex items-center gap-3">
-            <Image
-              src="/images/portrait-web.jpg"
-              alt=""
-              width={56}
-              height={56}
-              sizes={PORTRAIT_SIZES}
-              className="size-10 rounded-full object-cover md:hidden"
-            />
-            <p className="t-label">SEO &amp; Digital Marketing</p>
-          </div>
+          <p className="t-label">SEO &amp; Digital Marketing</p>
           <p className="t-label hidden sm:block" aria-hidden>
             27.67° N — 85.43° E
           </p>
@@ -94,28 +81,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Portrait: unmasks upward, image settles from a slight zoom */}
-          <figure className="hidden md:col-span-4 md:col-start-9 md:-mt-48 md:block lg:-mt-64">
-            <div
-              className="clip-in relative aspect-[4/5] overflow-hidden rounded-[var(--radius-lg)] bg-surface"
-              style={d(380)}
-            >
-              <div className="absolute inset-0">
-                <Image
-                  src="/images/portrait-web.jpg"
-                  alt="Portrait of Saral Bajracharya"
-                  fill
-                  priority
-                  sizes={PORTRAIT_SIZES}
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-            <figcaption className="t-label fade-in mt-3 flex justify-between" style={d(1100)}>
-              <span>Saral Bajracharya</span>
-              <span>Bhaktapur</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
 

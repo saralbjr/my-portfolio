@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * lists) are picked up automatically, so components can stay server-rendered.
  */
 const REVEAL_SELECTOR =
-  ":is(.reveal, .reveal-lines, .reveal-clip, .reveal-rule):not(.is-visible)";
+  ":is(.reveal, .reveal-lines, .reveal-chars, .reveal-clip, .reveal-rule):not(.is-visible)";
 
 export default function RevealObserver() {
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function RevealObserver() {
         mo.observe(document.body, { childList: true, subtree: true });
       };
       if ("requestIdleCallback" in window) idle = window.requestIdleCallback(run, { timeout: 400 });
-      else idle = window.setTimeout(run, 50);
+      else idle = setTimeout(run, 50) as unknown as number;
     };
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });

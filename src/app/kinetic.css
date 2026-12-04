@@ -470,3 +470,30 @@ body::after {
     -webkit-text-stroke-width 260ms var(--ease-expo),
     transform 420ms var(--ease-expo);
 }
+
+/* ---- Per-letter rise (footer wordmark): each letter clears its own mask ---- */
+.reveal-chars .ch-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.1em;
+  margin: -0.04em -0.02em -0.1em;
+  vertical-align: top;
+}
+.reveal-chars .ch-mask > span {
+  display: inline-block;
+}
+.js .reveal-chars .ch-mask > span {
+  transform: translateY(105%) rotate(6deg);
+  transform-origin: left bottom;
+  transition: transform var(--dur-hero) var(--ease-expo);
+  transition-delay: calc(var(--c, 0) * 45ms + 120ms);
+}
+.js .reveal-chars.is-visible .ch-mask > span {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-chars .ch-mask > span {
+    transform: none !important;
+    transition: none !important;
+  }
+}
