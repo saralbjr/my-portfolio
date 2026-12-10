@@ -2,12 +2,6 @@ import Section from "@/components/Section";
 import ScrollLit from "@/components/kinetic/ScrollLit";
 import { experiences } from "@/data/experience";
 
-const LEARNINGS = [
-  "Computer applications and software concepts.",
-  "Databases and information systems.",
-  "Web technologies and how digital platforms are built.",
-];
-
 export default function About() {
   return (
     <Section
@@ -24,32 +18,19 @@ export default function About() {
       {/* Philosophy: lights up word by word as it scrolls through the viewport */}
       <ScrollLit
         className="t-statement max-w-[26ch] text-ink"
-        text="Good marketing starts with understanding people, communicating clearly, and using the right technology to make every effort more effective."
+        text="Good marketing starts with understanding people, speaking clearly, and using the right technology."
       />
 
       <div className="mt-16 grid gap-x-8 gap-y-6 md:mt-20 lg:grid-cols-9">
         <p className="t-label reveal lg:col-span-3">How I work</p>
         <div className="t-body reveal space-y-5 lg:col-span-6" style={{ ["--i" as string]: 1 }}>
           <p className="text-ink">
-            I&apos;m Saral Bajracharya, a digital marketer with an academic background in computer
-            applications and a professional interest in the intersection of marketing, technology,
-            and artificial intelligence.
+            I&apos;m a digital marketer with a computer applications background, working where
+            marketing, technology, and AI meet.
           </p>
           <p>
-            Currently working at Palm Mind AI, I contribute to the company&apos;s digital marketing
-            initiatives across SEO, AI search optimization, content marketing, Meta advertising,
-            product positioning, and marketing automation.
-          </p>
-          <p>
-            My work involves both strategic planning and practical execution. I research what
-            audiences are searching for, develop content around their needs, support advertising
-            initiatives, manage digital communication, and explore how AI can improve everyday
-            marketing workflows.
-          </p>
-          <p>
-            Working in an AI-focused technology company has also given me exposure to bringing
-            technology products to market — from understanding product capabilities and defining
-            messaging to testing features and communicating their business value.
+            I research what people search for, create content around it, support ad campaigns, and
+            use AI to make marketing work faster and smarter.
           </p>
         </div>
       </div>
@@ -74,21 +55,13 @@ export default function About() {
 
           <p className="t-body reveal mt-6 max-w-[62ch]">{exp.description}</p>
 
-          <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-            {exp.areas.map((area, i) => (
-              <div key={area.title} className="reveal" style={{ ["--i" as string]: i % 2 }}>
-                <p className="t-label text-ink">{area.title}</p>
-                <ul className="mt-3 space-y-2">
-                  {area.items.map((item) => (
-                    <li key={item} className="t-small flex gap-3">
-                      <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-subtle" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <ul className="reveal mt-6 flex max-w-[62ch] flex-wrap gap-x-5 gap-y-2.5">
+            {exp.areas.map((area) => (
+              <li key={area.title} className="tag">
+                {area.title}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
 
@@ -106,18 +79,9 @@ export default function About() {
         </p>
 
         <p className="t-body reveal mt-6 max-w-[62ch]">
-          My technical academic background helps me understand digital platforms beyond their
-          marketing interfaces and work more effectively with design and development teams.
+          A technical foundation that helps me understand how digital platforms work — and work
+          well with design and development teams.
         </p>
-
-        <ul className="reveal mt-6 max-w-[62ch] space-y-3">
-          {LEARNINGS.map((item) => (
-            <li key={item} className="t-small flex gap-3">
-              <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-ink-subtle" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </Section>
   );

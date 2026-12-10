@@ -20,7 +20,7 @@ export default function Projects() {
       index="03"
       label="Projects"
       title={["Projects &", <span key="p" className="serif">contributions</span>]}
-      intro="Real contributions from my work at Palm Mind AI — across marketing technology, paid advertising, SEO, product marketing, and digital operations."
+      intro="What I work on day to day. Open any project to see my part."
     >
       <ol className="border-b border-line">
         {projects.map((project, i) => {

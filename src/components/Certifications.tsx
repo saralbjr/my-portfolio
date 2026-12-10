@@ -24,7 +24,6 @@ export default function Certifications() {
       index="04"
       label="Certifications"
       title="Certifications"
-      intro="Credentials across inbound marketing, SEO, digital marketing, analytics, AI search visibility, and AI fluency."
     >
       <div className="reveal">
         <div className="t-label hidden grid-cols-[1fr_200px_64px] gap-6 pb-3 md:grid">

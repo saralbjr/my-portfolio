@@ -48,7 +48,7 @@ export default function Contact() {
           something <span key="c" className="serif">meaningful.</span>
         </>,
       ]}
-      intro="I'm always interested in connecting with marketing professionals, technology enthusiasts, businesses, and people exploring digital marketing and AI. Whether it's SEO, marketing automation, paid advertising, content strategy, or emerging AI technologies — I'd be happy to talk."
+      intro="Want to talk SEO, ads, content, or AI in marketing? I'd love to hear from you."
     >
       {/* Closing: the whole line is one mailto link; letters react, the disc is magnetic */}
       <div className="reveal mb-16 md:mb-24">

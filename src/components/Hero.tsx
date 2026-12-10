@@ -60,11 +60,8 @@ export default function Hero() {
         <div className="mt-10 grid gap-y-10 md:grid-cols-12 md:gap-x-8">
           <div className="md:col-span-7">
             <p className="t-lead fade-in max-w-[46ch]" style={d(820)}>
-              I work across digital marketing, search visibility, paid advertising, content strategy,
-              and AI-powered marketing technology — connecting marketing strategy with practical
-              execution. I research what audiences search for, create SEO and AI search-ready
-              content, support Meta ad campaigns, manage social channels, and help position
-              AI-powered products.
+              I help brands get found and heard — through SEO and AI search, Meta ads, content, and
+              marketing automation.
             </p>
 
             <div className="fade-in mt-10 flex flex-wrap items-center gap-3" style={d(940)}>

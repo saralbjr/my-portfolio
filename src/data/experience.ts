@@ -103,7 +103,7 @@ export const experiences: Experience[] = [
     location: "Lalitpur, Nepal",
     dateRange: "Present",
     description:
-      "I contribute to digital marketing initiatives across SEO, content marketing, paid advertising, product positioning, and marketing operations.",
+      "SEO, content, Meta ads, product positioning, and marketing operations for AI-powered business products.",
     areas: palmMindAreas,
     achievements: palmMindAreas.flatMap((a) => a.items),
   },

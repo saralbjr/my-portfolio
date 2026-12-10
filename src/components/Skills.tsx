@@ -18,7 +18,7 @@ export default function Skills() {
       index="02"
       label="Skills"
       title={["Where my practice", <>is <span className="serif">focused.</span></>]}
-      intro="The capabilities I use across search, AI search optimization, paid advertising, content, analytics, and marketing technology."
+      intro="Open a category to see the details."
     >
       <ul className="border-b border-line">
         {skillCategories.map((cat, i) => {

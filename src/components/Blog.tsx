@@ -34,7 +34,7 @@ export default function Blog() {
       index="05"
       label="Writing"
       title={["Exploring the intersection of", "marketing, search, and AI."]}
-      intro="Writing on SEO in AI-powered search, AEO and GEO, how AI is changing marketing workflows, the shift to automation, content strategy, and the role of AI in modern business."
+      intro="Short notes on SEO, AI search, and marketing automation."
     >
       <div aria-live="polite" aria-busy={isLoading}>
         {isLoading ? (
