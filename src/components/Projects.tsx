@@ -19,8 +19,8 @@ export default function Projects() {
       id="projects"
       index="03"
       label="Projects"
-      title={["Practice &", <span key="p" className="serif">projects</span>]}
-      intro="Practical application studies, social content layouts, and personal web environments created during my learning journey."
+      title={["Projects &", <span key="p" className="serif">contributions</span>]}
+      intro="Real contributions from my work at Palm Mind AI — across marketing technology, paid advertising, SEO, product marketing, and digital operations."
     >
       <ol className="border-b border-line">
         {projects.map((project, i) => {
@@ -31,7 +31,7 @@ export default function Projects() {
             { term: "Context", body: project.description },
             { term: "Challenge", body: project.challenges },
             { term: "Outcome", body: project.results },
-          ];
+          ].filter((s): s is { term: string; body: string } => Boolean(s.body));
 
           return (
             <li
@@ -103,7 +103,7 @@ export default function Projects() {
 
                         <div className="space-y-8 lg:border-l lg:border-line lg:pl-10">
                           <div>
-                            <p className="t-label">Approach</p>
+                            <p className="t-label">My contributions</p>
                             <ul className="mt-3 space-y-2">
                               {project.strategies.map((s) => (
                                 <li key={s} className="t-body flex gap-3 text-ink">
@@ -114,7 +114,7 @@ export default function Projects() {
                             </ul>
                           </div>
                           <div>
-                            <p className="t-label">Focus areas</p>
+                            <p className="t-label">{project.metricsLabel ?? "Focus areas"}</p>
                             <ul className="mt-3 flex flex-wrap gap-2">
                               {project.metrics.map((m) => (
                                 <li key={m} className="tag">

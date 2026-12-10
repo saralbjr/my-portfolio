@@ -33,8 +33,8 @@ export default function Blog() {
       id="blog"
       index="05"
       label="Writing"
-      title="Growth insights & notes"
-      intro="Practical strategies, SEO diagnostics, and conversion optimization checklists for growing digital visibility."
+      title={["Exploring the intersection of", "marketing, search, and AI."]}
+      intro="Writing on SEO in AI-powered search, AEO and GEO, how AI is changing marketing workflows, the shift to automation, content strategy, and the role of AI in modern business."
     >
       <div aria-live="polite" aria-busy={isLoading}>
         {isLoading ? (

@@ -50,11 +50,11 @@ export default function BlogListPage() {
         <p className="t-label enter md:col-span-3">Writing</p>
         <div className="md:col-span-9">
           <h1 className="t-h1 enter max-w-[20ch]" style={{ ["--i" as string]: 1 }}>
-            Growth insights &amp; articles
+            Marketing, search &amp; AI
           </h1>
           <p className="t-lead enter mt-5 max-w-[58ch]" style={{ ["--i" as string]: 2 }}>
-            Guides, diagnostics, and step-by-step checklists covering technical SEO, web
-            analytics, and local search marketing.
+            I write about digital marketing, search optimization, artificial intelligence, content
+            strategy, and the changing role of technology in business operations.
           </p>
         </div>
       </header>

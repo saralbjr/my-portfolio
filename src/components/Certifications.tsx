@@ -3,14 +3,17 @@ import Section from "@/components/Section";
 interface CertificationItem {
   title: string;
   issuer: string;
-  year: string;
+  /** Leave empty when the year isn't on record — shown as a dash, never guessed */
+  year?: string;
 }
 
 const certList: CertificationItem[] = [
-  { title: "Fundamentals of Digital Marketing", issuer: "Google", year: "2026" },
+  { title: "Inbound Marketing Certification", issuer: "HubSpot Academy" },
   { title: "SEO Certification", issuer: "HubSpot Academy", year: "2026" },
-  { title: "AI Visibility Essentials", issuer: "Semrush", year: "2026" },
+  { title: "Fundamentals of Digital Marketing", issuer: "Google", year: "2026" },
   { title: "Get Started Using Google Analytics", issuer: "Google", year: "2026" },
+  { title: "AI Search Operating System", issuer: "Semrush" },
+  { title: "AI Visibility Essentials with Semrush", issuer: "Semrush", year: "2026" },
   { title: "AI Fluency: Framework & Foundations", issuer: "Anthropic", year: "2026" },
 ];
 
@@ -21,7 +24,7 @@ export default function Certifications() {
       index="04"
       label="Certifications"
       title="Certifications"
-      intro="Credentials and coursework completed across online marketing, analytics tools, and AI."
+      intro="Credentials across inbound marketing, SEO, digital marketing, analytics, AI search visibility, and AI fluency."
     >
       <div className="reveal">
         <div className="t-label hidden grid-cols-[1fr_200px_64px] gap-6 pb-3 md:grid">
@@ -39,7 +42,7 @@ export default function Certifications() {
               <span className="t-small col-start-1 row-start-2 md:col-start-2 md:row-start-1">
                 {cert.issuer}
               </span>
-              <span className="t-label row-span-2 text-right md:row-span-1">{cert.year}</span>
+              <span className="t-label row-span-2 text-right md:row-span-1">{cert.year || "—"}</span>
             </li>
           ))}
         </ul>

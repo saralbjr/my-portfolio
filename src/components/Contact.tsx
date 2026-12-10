@@ -42,8 +42,13 @@ export default function Contact() {
       id="contact"
       index="06"
       label="Contact"
-      title={["Let's", <span key="c" className="serif">connect.</span>]}
-      intro="I'm eager to learn, contribute, and collaborate. Whether you want to discuss a project, digital trends, SEO foundations, or content planning — drop me a line."
+      title={[
+        "Let's connect and create",
+        <>
+          something <span key="c" className="serif">meaningful.</span>
+        </>,
+      ]}
+      intro="I'm always interested in connecting with marketing professionals, technology enthusiasts, businesses, and people exploring digital marketing and AI. Whether it's SEO, marketing automation, paid advertising, content strategy, or emerging AI technologies — I'd be happy to talk."
     >
       {/* Closing: the whole line is one mailto link; letters react, the disc is magnetic */}
       <div className="reveal mb-16 md:mb-24">

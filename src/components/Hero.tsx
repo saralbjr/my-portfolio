@@ -6,9 +6,9 @@ import TextRoll from "@/components/kinetic/TextRoll";
 
 const FACTS = [
   { term: "Based in", value: "Bhaktapur, Nepal" },
-  { term: "Focus", value: "SEO & content strategy" },
-  { term: "Channels", value: "Search, Facebook, Instagram" },
-  { term: "Languages", value: "English, Nepali" },
+  { term: "Currently", value: "Digital Marketing, Palm Mind AI" },
+  { term: "Focus", value: "SEO, AEO & GEO" },
+  { term: "Channels", value: "Search, Meta, LinkedIn" },
 ];
 
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
@@ -23,8 +23,10 @@ export default function Hero() {
       <div className="container-x pt-10 md:pt-14">
         {/* Meta row */}
         <div className="fade-in flex items-center justify-between gap-4" style={d(0)}>
-          <p className="t-label">SEO &amp; Digital Marketing</p>
-          <p className="t-label hidden sm:block" aria-hidden>
+          <p className="t-label">
+            SEO &amp; AI Search | Meta Ads | Content Strategy | Marketing Automation
+          </p>
+          <p className="t-label hidden shrink-0 whitespace-nowrap sm:block" aria-hidden>
             27.67° N — 85.43° E
           </p>
         </div>
@@ -45,11 +47,10 @@ export default function Hero() {
             <span className="t-statement block" style={d(520)}>
               <Lines
                 lines={[
-                  "I work on search, content",
+                  "Digital marketing",
                   <>
-                    and the <span className="serif text-accent">stories</span> brands
+                    meets <span className="serif text-accent">technology.</span>
                   </>,
-                  "tell online.",
                 ]}
               />
             </span>
@@ -59,8 +60,11 @@ export default function Hero() {
         <div className="mt-10 grid gap-y-10 md:grid-cols-12 md:gap-x-8">
           <div className="md:col-span-7">
             <p className="t-lead fade-in max-w-[46ch]" style={d(820)}>
-              I focus on SEO, content strategy, and social media — helping brands get found, stay
-              consistent, and connect with the people they&apos;re for.
+              I work across digital marketing, search visibility, paid advertising, content strategy,
+              and AI-powered marketing technology — connecting marketing strategy with practical
+              execution. I research what audiences search for, create SEO and AI search-ready
+              content, support Meta ad campaigns, manage social channels, and help position
+              AI-powered products.
             </p>
 
             <div className="fade-in mt-10 flex flex-wrap items-center gap-3" style={d(940)}>

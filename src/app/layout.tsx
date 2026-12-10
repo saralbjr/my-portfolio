@@ -32,28 +32,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Saral Bajracharya | Portfolio",
+  title: "Saral Bajracharya | Digital Marketer, SEO & AI Marketing",
   description:
-    "Professional portfolio of Saral Bajracharya — SEO & Digital Marketing Learner. Helping brands grow search traffic, improve keyword rankings, and scale conversions.",
+    "Digital marketer from Nepal specializing in SEO, AEO, GEO, Meta Ads, content strategy, product marketing, and AI-powered marketing automation.",
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
     apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
   keywords: [
     "Saral Bajracharya",
-    "SEO Learner",
     "Digital Marketer",
+    "Digital Marketing Nepal",
     "Search Engine Optimization",
-    "Technical SEO Audits",
-    "Local SEO Consultant",
-    "Digital Marketing Strategy",
-    "Growth Consultant Portfolio",
+    "Answer Engine Optimization",
+    "Generative Engine Optimization",
+    "Meta Ads",
+    "Content Strategy",
+    "Marketing Automation",
+    "Palm Mind AI",
   ],
   authors: [{ name: "Saral Bajracharya" }],
   openGraph: {
-    title: "Saral Bajracharya | SEO & Digital Marketing Learner",
+    title: "Saral Bajracharya | Digital Marketer, SEO & AI Marketing",
     description:
-      "SEO & Digital Marketing Learner. Scaling brand visibility, organic search metrics, and user engagement.",
+      "Digital marketer from Nepal specializing in SEO, AEO, GEO, Meta Ads, content strategy, product marketing, and AI-powered marketing automation.",
     type: "website",
     locale: "en_US",
   },

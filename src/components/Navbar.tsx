@@ -118,7 +118,7 @@ export default function Navbar() {
           </span>
           <Scramble
             className="t-label hidden w-[20ch] sm:inline"
-            text={(isHome && activeSection && SECTION_LABELS[activeSection]) || "SEO & Marketing"}
+            text={(isHome && activeSection && SECTION_LABELS[activeSection]) || "Digital Marketing"}
           />
         </Link>
 

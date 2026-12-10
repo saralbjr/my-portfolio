@@ -35,7 +35,7 @@ export default function Footer() {
             />
           </p>
           <p className="t-small reveal mt-5 max-w-xs" style={{ ["--i" as string]: 3 }}>
-            SEO &amp; digital marketing. Based in Bhaktapur, Nepal.
+            Digital marketing, SEO &amp; AI search. Based in Bhaktapur, Nepal.
           </p>
         </div>
 

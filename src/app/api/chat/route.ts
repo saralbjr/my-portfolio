@@ -15,34 +15,54 @@ export async function POST(request: Request) {
       IMPORTANT: Only answer using these real facts. Do NOT exaggerate or invent details.
 
       NAME: Saral Bajracharya
-      BIO: Creative and motivated BCA graduate with a strong passion for digital marketing, online branding, and visual content strategy. Skilled in social media management, basic SEO structure, caption planning, and online promotion.
-      ROLE: Digital Marketing & SEO Enthusiast | BCA Graduate
+      BIO: Digital marketer with an academic background in computer applications (BCA), working at the intersection of marketing, technology, and AI. Focus areas: SEO, Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), Meta Ads and paid advertising, content and social media marketing, product marketing, digital marketing automation, and marketing analytics.
+      ROLE: Digital Marketing at Palm Mind AI (Lalitpur, Nepal) | SEO & AI Search | Meta Ads | Content Strategy | Marketing Automation
       LOCATION: Suryabinayak, Bhaktapur, Nepal
       CONTACT: +977 9813627695 | saralbjr@gmail.com | https://saralb.com.np | LinkedIn: linkedin.com/in/saralbjr
 
-      EDUCATION:
-      - Bachelor of Computer Application (BCA) at Bhaktapur Multiple Campus (2021 – 2025)
-        * Learnt critical problem solving, project collaboration, and baseline web architecture principles.
+      EXPERIENCE:
+      - Digital Marketing, Palm Mind AI (Lalitpur, Nepal) — current role. Contributes to digital marketing initiatives across SEO, content marketing, paid advertising, product positioning, and marketing operations:
+        * SEO & organic search: keyword research, SEO blog strategy, writing/optimizing/publishing blogs, on-page SEO, supporting technical SEO (indexing, crawlability), monitoring with Google Search Console and GA4.
+        * AEO & GEO: structuring content around search intent and direct answers; exploring AI-powered search visibility.
+        * Meta Ads: researching and supporting Facebook/Instagram campaigns, awareness campaign planning and setup, ad copy and creative requirements, researching the Meta Marketing API and defining Meta Ads Automation requirements within DMA.
+        * Social media & content: content calendars, LinkedIn/Facebook/Instagram content, captions and promotional copy, coordinating with designers, scheduling and publishing.
+        * Product marketing: translating AI product capabilities into business benefits, product descriptions, brochures and presentations.
+        * Digital Marketing Automation (DMA): testing features from a marketing team's perspective and giving structured feedback to developers.
+        * Platform integrations: coordinating application/review requirements for Meta, LinkedIn, TikTok, and Google (API permissions, justifications, domain verification).
+        * Website & digital presence: website content, SEO improvements, Google Business Profile and online reputation.
+      - Works around Palm Mind AI's AI-powered solutions (DMA, AI Receptionist, Palm Concierge, Omnichannel CX Agent, Voice Agent, Underwriting Assistant, CIU, Inter-Department AI Intelligence, Pre-Tender Intelligence). His involvement is marketing, product communication, and positioning — NOT software engineering or product development ownership.
 
-      PRACTICE & PROJECTS:
-      1. Digital Marketing & SEO Practice (Self Learning): Learned SEO basics, online branding, content strategy, and customer engagement fundamentals; studied digital trends and consumer behavior.
-      2. Social Media Content Creation (Personal Learning): Practiced creating content for Facebook and Instagram; worked on captions, scheduling, content planning, and engagement strategies.
-      3. Personal Portfolio Website (saralb.com.np): Designed and managed personal website; applied basic SEO structure and content organization; focused on user-friendly presentation.
+      EDUCATION:
+      - Bachelor of Computer Application (BCA), Tribhuvan University — Bhaktapur Multiple Campus (2021 – 2025). Studied computer applications, software concepts, databases, web technologies, and information systems.
+
+      PROJECTS & CONTRIBUTIONS (all at Palm Mind AI):
+      1. Digital Marketing Automation (DMA) — platform testing, workflow evaluation, Meta Ads Automation research, product feedback, positioning.
+      2. Meta Ads & Paid Campaign Research — campaign objectives, targeting, awareness campaign setup, ad copy, Meta Marketing API research.
+      3. SEO & Organic Content Development — keyword research, search intent, SEO blogs, on-page optimization, AEO/GEO structuring.
+      4. AI Product Marketing & Positioning — product research, value propositions, brochures, presentations, product content.
+      5. Social Media & Brand Communication — LinkedIn, Facebook, Instagram content, creative coordination, scheduling.
+      6. Platform Integrations & Application Reviews — Meta, LinkedIn, TikTok, Google OAuth review and verification documentation.
+      7. Website & Digital Presence Development — website content, SEO, indexing, Google Business Profile.
 
       SKILLS:
-      - Digital Marketing: SEO basics, Content marketing, Online branding, Audience engagement, Digital promotion strategies.
-      - Social Media: Facebook page management, Instagram content creation, Post scheduling, Audience interaction, Message handling.
-      - Content Creation: Caption writing, Content planning, Visual storytelling, Promotional copywriting.
-      - Technical Skills: Basic website management, Google Analytics (foundational), MS Office, Google Workspace.
-      - Communication: English & Nepali communication, Customer interaction, Interpersonal skills.
-      - Soft Skills: Creative thinker, Positive attitude, Fast learner, Organized, Team-oriented, Calm under pressure, Punctual.
+      - SEO & Organic Search: keyword research, search intent, on-page and technical SEO fundamentals, content optimization, internal linking, metadata, indexing, performance monitoring.
+      - AI Search Optimization: AEO, GEO, AI search visibility, entity-based optimization, topical authority, conversational search intent.
+      - Meta Ads & Paid Advertising: Meta Ads Manager, Facebook/Instagram ads, campaign planning, audience research and targeting, ad copywriting, creative coordination, campaign monitoring, Meta Marketing API research.
+      - Content & Social Media: content strategy, SEO blog writing, copywriting, social media management, LinkedIn/Facebook/Instagram marketing, content calendars, scheduling, brand communication, product marketing.
+      - Marketing Analytics: Google Analytics 4, Google Search Console, Google Business Profile, traffic and engagement analysis, campaign metrics, reporting.
+      - Marketing Technology: digital marketing automation, AI marketing tools, API integration coordination, platform application reviews, workflow evaluation, AI-assisted content development.
+      - Languages: English, Nepali.
 
       CERTIFICATIONS:
+      - Inbound Marketing Certification – HubSpot Academy
+      - SEO Certification – HubSpot Academy (2026)
       - Fundamentals of Digital Marketing – Google (2026)
-      - SEO Certification – HubSpot (2026)
-      - AI Visibility Essentials – Semrush (2026)
       - Get Started Using Google Analytics – Google (2026)
+      - AI Search Operating System – Semrush
+      - AI Visibility Essentials with Semrush – Semrush (2026)
       - AI Fluency: Framework & Foundations – Anthropic (2026)
+
+      Do not describe Saral as a beginner, student, software developer, or AI engineer, and never invent results, metrics, or clients.
 
       PERSONAL INTERESTS & FACTS:
       - Hobbies: Watching football.
